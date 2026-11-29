@@ -1,4 +1,5 @@
 """Üye 1 - ortak yardımcılar (OASIS-1 / OASIS-2)."""
+import glob, os
 import numpy as np, pandas as pd
 from sklearn.compose import ColumnTransformer
 from sklearn.impute import SimpleImputer
@@ -11,12 +12,29 @@ from sklearn.metrics import (accuracy_score, confusion_matrix, f1_score,
 import matplotlib.pyplot as plt
 
 SEED = 42
-# Existing repo uses CDR > 0; this threshold is equivalent for the observed values.
+# Existing repo uses CDR > 0; this threshold is equivalent for the observed values (0, 0.5, 1, 2).
 CDR_THRESHOLD = 0.5
 NUM_FEATS = ["Age", "Education", "SES", "MMSE", "eTIV", "nWBV", "ASF"]
 CAT_FEATS = ["Sex"]
 FEATS = CAT_FEATS + NUM_FEATS
 DROP_FROM_X = ["CDR", "dementia_label", "Subject_ID", "MRI_ID", "Group", "Visit", "MR Delay", "Delay", "Hand"]
+
+
+# Repo kökünü notebooks/ içinden ya da kökten çalıştırmaya göre bul (project.ipynb ile aynı mantık)
+BASE_DIR = os.path.abspath("..") if os.path.basename(os.getcwd()) == "notebooks" else os.path.abspath(".")
+DATA_DIR = os.path.join(BASE_DIR, "data")
+OUT_DIR = os.path.join(BASE_DIR, "outputs")
+os.makedirs(OUT_DIR, exist_ok=True)
+
+
+def find_oasis_files():
+    """data/ içinde hash'li adlı OASIS dosyalarını glob ile bulur (project.ipynb ile tutarlı)."""
+    o1 = sorted(glob.glob(os.path.join(DATA_DIR, "oasis_cross-sectional*.xlsx")))
+    o2 = sorted(glob.glob(os.path.join(DATA_DIR, "oasis_longitudinal*.xlsx")))
+    assert len(o1) == 1 and len(o2) == 1, (
+        f"{DATA_DIR} içinde 1 OASIS-1 ve 1 OASIS-2 xlsx bekleniyordu. "
+        "OASIS DUA'yı kabul edip dosyaları data/ klasörüne koyun.")
+    return o1[0], o2[0]
 
 
 def make_label(cdr):
