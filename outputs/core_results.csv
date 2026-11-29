@@ -1,0 +1,5 @@
+,Model,Accuracy,"Sensitivity (recall, dementia=+)",Specificity,Precision,F1,ROC AUC,TP,TN,FP,FN
+OASIS-1,LogisticRegression,0.787,0.7,0.852,0.778,0.737,0.906,14,23,4,6
+OASIS-1,DecisionTree,0.809,0.7,0.889,0.824,0.757,0.875,14,24,3,6
+OASIS-2,LogisticRegression,0.737,0.76,0.725,0.576,0.655,0.83,19,37,14,6
+OASIS-2,DecisionTree,0.645,0.72,0.608,0.474,0.571,0.753,18,31,20,7
