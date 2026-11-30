@@ -71,7 +71,7 @@ A short **data note** (who, why, when/where, label, missingness, impossible valu
 | Yaman Balcı | Data Audit + EDA + Report** | ** |
 | Furkan Selami Düzgün | Repository creation; **core-model comparison and OASIS-2 longitudinal conversion extension** | `notebooks/01_data_audit.ipynb`, `notebooks/03_preprocessing.ipynb`, `notebooks/04_core_models.ipynb`, `notebooks/05_longitudinal.ipynb`, `src/common.py`, `outputs/*`, `reports/member1_core_longitudinal.md` |
 | Burak Emre Başar | Interpretability + Subgroup** | ** |
-| Alperen Keskin | External Validation** | ** |
+| Alperen Keskin | External Validation (Member 2): OASIS-1 → OASIS-2 baseline test (required) and OASIS-2 → OASIS-1, no refit on the test cohort, education harmonisation, ZeroR baseline, performance-difference table in percentage points with bootstrap 95% CIs, dataset-shift analysis, comparison figures, report section | `notebooks/06_external_validation.ipynb`, `outputs/external_validation/*`, `reports/member2_external_validation.md`, `reports/member2_decision_log.md`, `reports/member2_presentation_script.md` |
 
 Every member commits their own work from their own GitHub account.
 
@@ -83,6 +83,7 @@ Every member commits their own work from their own GitHub account.
 | `scikit-learn` | Subject-wise splitting, pipelines, median imputation, scaling, classifiers, metrics | `notebooks/project.ipynb` (§5–§7) |
 | `matplotlib` | EDA histograms, ROC curves, threshold trade-offs, test confusion matrices | `notebooks/project.ipynb` (§4, §7), `images/*` |
 | `fpdf2` | Interim Report PDF generation | `reports/interim_report.pdf` |
+| Claude (Anthropic) | Helping write the external-validation notebook code and drafting the Member 2 report section and presentation script | `notebooks/06_external_validation.ipynb`, `reports/member2_*.md` |
 | AI coding assistant (Antigravity / Gemini) | Structuring notebook cells, debugging pipelines, drafting report text verified against real outputs | `notebooks/project.ipynb`, `README.md`, `reports/interim_report.pdf` |
 
 ## Reports and video
