@@ -1,0 +1,13 @@
+direction,model,test set,n,TP,FN,FP,TN
+A: OASIS-1 → OASIS-2,ZeroR,internal,47,0,20,0,27
+A: OASIS-1 → OASIS-2,ZeroR,external,150,0,65,0,85
+A: OASIS-1 → OASIS-2,Logistic Regression,internal,47,14,6,4,23
+A: OASIS-1 → OASIS-2,Logistic Regression,external,150,45,20,6,79
+A: OASIS-1 → OASIS-2,Decision Tree,internal,47,14,6,3,24
+A: OASIS-1 → OASIS-2,Decision Tree,external,150,46,19,10,75
+B: OASIS-2 → OASIS-1,ZeroR,internal,30,0,13,0,17
+B: OASIS-2 → OASIS-1,ZeroR,external,235,0,100,0,135
+B: OASIS-2 → OASIS-1,Logistic Regression,internal,30,9,4,1,16
+B: OASIS-2 → OASIS-1,Logistic Regression,external,235,77,23,22,113
+B: OASIS-2 → OASIS-1,Decision Tree,internal,30,11,2,2,15
+B: OASIS-2 → OASIS-1,Decision Tree,external,235,81,19,32,103

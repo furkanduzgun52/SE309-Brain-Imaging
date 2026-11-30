@@ -1,0 +1,6 @@
+cohort,step,rows,subjects
+OASIS-1,sessions in file,436,416
+OASIS-1,sessions with a CDR rating,235,235
+OASIS-1,one session per subject = analysis set,235,235
+OASIS-2,visits in file,373,150
+OASIS-2,"baseline visit, one per subject, with CDR = analysis set",150,150
