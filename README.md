@@ -9,9 +9,9 @@
 | Name | Student no. | GitHub username |
 |---|---|---|
 | Furkan Selami Düzgün | 220201815 | @furkanduzgun52 |
-| Burak Emre Başar | 220201068 | @aLpwren |
-| Alperen Keskin | 230201094 | *(pending in sheet)* |
-| Yaman Balcı | 220201081 | *(pending in sheet)* |
+| Burak Emre Başar | 220201068 | @BEBasar |
+| Alperen Keskin | 230201094 | @aLpwren |
+| Yaman Balcı | 220201081 | @yamanbalci |
 | Fatih Osman Darılmaz | 220201083 | @darilmaz-cmd |
 
 ## What the project does
