@@ -67,11 +67,11 @@ A short **data note** (who, why, when/where, label, missingness, impossible valu
 
 | Member | Main responsibilities | Main files / parts |
 |---|---|---|
-| @darilmaz-cmd | Shared Part 1 prep & subject-wise split foundation; **Part 5** (10-fold CV comparison, ROC threshold tuning, prevalence precision analysis, held-out test evaluation), README, Interim Report | `notebooks/project.ipynb` (§1–§11), `README.md`, `reports/interim_report.pdf`, `images/*` |
-| Yaman Balcı | Assigned to **Part 4** (MMSE ablation, sex/age subgroup breakdown, feature importance) — planned for final | Planned: Part 4 |
-| @furkanduzgun52 | Repository creation; **core-model comparison and OASIS-2 longitudinal conversion extension** | `notebooks/01_data_audit.ipynb`, `notebooks/03_preprocessing.ipynb`, `notebooks/04_core_models.ipynb`, `notebooks/05_longitudinal.ipynb`, `src/common.py`, `outputs/*`, `reports/member1_core_longitudinal.md` |
-| @aLpwren | Assigned to **Part 1/2/3** — planned for final | Planned: Part 1/2/3 |
-| Alperen Keskin | Assigned to **Part 1/2/3** — planned for final | Planned: Part 1/2/3 |
+| Fatih Osman Darılmaz | Shared Part 1 prep & subject-wise split foundation; **Part 5** (10-fold CV comparison, ROC threshold tuning, prevalence precision analysis, held-out test evaluation), README, Interim Report | `notebooks/project.ipynb` (§1–§11), `README.md`, `reports/interim_report.pdf`, `images/*` |
+| Yaman Balcı | Data Audit + EDA + Report** | ** |
+| Furkan Selami Düzgün | Repository creation; **core-model comparison and OASIS-2 longitudinal conversion extension** | `notebooks/01_data_audit.ipynb`, `notebooks/03_preprocessing.ipynb`, `notebooks/04_core_models.ipynb`, `notebooks/05_longitudinal.ipynb`, `src/common.py`, `outputs/*`, `reports/member1_core_longitudinal.md` |
+| Burak Emre Başar | Interpretability + Subgroup** | ** |
+| Alperen Keskin | External Validation** | ** |
 
 Every member commits their own work from their own GitHub account.
 
