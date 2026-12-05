@@ -1,0 +1,22 @@
+|--- num__MMSE <= -0.01
+|   |--- num__nWBV <= 0.78
+|   |   |--- num__Age <= 1.21
+|   |   |   |--- class: 1
+|   |   |--- num__Age >  1.21
+|   |   |   |--- class: 1
+|   |--- num__nWBV >  0.78
+|   |   |--- num__Age <= -0.76
+|   |   |   |--- class: 0
+|   |   |--- num__Age >  -0.76
+|   |   |   |--- class: 1
+|--- num__MMSE >  -0.01
+|   |--- num__nWBV <= -0.26
+|   |   |--- cat__Sex_M <= 0.50
+|   |   |   |--- class: 0
+|   |   |--- cat__Sex_M >  0.50
+|   |   |   |--- class: 1
+|   |--- num__nWBV >  -0.26
+|   |   |--- num__eTIV <= -1.11
+|   |   |   |--- class: 0
+|   |   |--- num__eTIV >  -1.11
+|   |   |   |--- class: 0

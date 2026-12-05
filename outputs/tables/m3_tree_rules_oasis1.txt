@@ -1,0 +1,19 @@
+|--- num__MMSE <= 0.11
+|   |--- num__MMSE <= -0.71
+|   |   |--- class: 1
+|   |--- num__MMSE >  -0.71
+|   |   |--- num__eTIV <= -0.45
+|   |   |   |--- class: 0
+|   |   |--- num__eTIV >  -0.45
+|   |   |   |--- class: 1
+|--- num__MMSE >  0.11
+|   |--- num__MMSE <= 0.39
+|   |   |--- num__Age <= 0.70
+|   |   |   |--- class: 1
+|   |   |--- num__Age >  0.70
+|   |   |   |--- class: 0
+|   |--- num__MMSE >  0.39
+|   |   |--- num__nWBV <= 0.50
+|   |   |   |--- class: 0
+|   |   |--- num__nWBV >  0.50
+|   |   |   |--- class: 0
