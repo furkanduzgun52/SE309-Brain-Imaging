@@ -46,12 +46,15 @@ A short **data note** (who, why, when/where, label, missingness, impossible valu
 ```
 ├── README.md
 ├── .gitignore
+├── requirements.txt
 ├── data/                 # local OASIS-1 & OASIS-2 tabular .xlsx files (gitignored per OASIS DUA)
 ├── images/               # generated Member 5 EDA, ROC, and confusion-matrix figures
-├── outputs/              # saved Member 1 & Member 2 result tables and figures
+├── outputs/              # saved Member 1, 2 & 3 result tables and figures
+    └── m3/
 ├── notebooks/
 │   ├── project.ipynb     # Member 5 screening notebook (SE309 template)
 │   ├── 01_data_audit.ipynb
+│   ├── m3_analysis.ipynb
 │   ├── 03_preprocessing.ipynb
 │   ├── 04_core_models.ipynb
 │   ├── 05_longitudinal.ipynb
@@ -63,6 +66,8 @@ A short **data note** (who, why, when/where, label, missingness, impossible valu
 │   ├── member2_external_validation.md
 │   ├── member2_decision_log.md
 │   ├── member2_presentation_script.md
+│   ├── member3_final_section.md
+│   ├── member3_final_section.pdf
 │   ├── member5_final_section.md
 │   └── member5_presentation_script.md
 └── video.md              # link to the presentation video (added at final)
@@ -75,7 +80,7 @@ A short **data note** (who, why, when/where, label, missingness, impossible valu
 | Fatih Osman Darılmaz (`@darilmaz-cmd`) | **Member 5 (Screening & Threshold):** 10-fold subject-wise CV comparison vs ZeroR, ROC & screening threshold tuning (`t = 0.25`), two-prevalence precision analysis (`44.8%` vs `10%`), held-out test evaluation, initial README | `notebooks/project.ipynb`, `images/*`, `reports/member5_final_section.md`, `reports/member5_presentation_script.md`, `README.md` |
 | Yaman Balcı (`@yamanbalci`) | **Member 4:** Data Audit + EDA + Report Integration | *(to be updated as completed)* |
 | Furkan Selami Düzgün (`@furkanduzgun52`) | **Member 1:** Repository creation; **core-model comparison and OASIS-2 longitudinal conversion extension** | `notebooks/01_data_audit.ipynb`, `notebooks/03_preprocessing.ipynb`, `notebooks/04_core_models.ipynb`, `notebooks/05_longitudinal.ipynb`, `src/common.py`, `outputs/*`, `reports/member1_core_longitudinal.md` |
-| Burak Emre Başar (`@BEBasar`) | **Member 3:** Interpretability + Subgroup | *(to be updated as completed)* |
+| Burak Emre Başar (`@BEBasar`) | **Member 3:** MMSE ablation, subgroup performance, permutation feature importance, small decision tree | `notebooks/m3_analysis.ipynb`, `outputs/m3/`, `reports/member3_final_section.md` (and `.pdf`) |
 | Alperen Keskin (`@aLpwren`) | **Member 2:** External Validation: OASIS-1 → OASIS-2 baseline test (required) and OASIS-2 → OASIS-1, no refit on the test cohort, education harmonisation, ZeroR baseline, performance-difference table in percentage points with bootstrap 95% CIs, dataset-shift analysis, comparison figures, report section | `notebooks/06_external_validation.ipynb`, `outputs/external_validation/*`, `reports/member2_external_validation.md`, `reports/member2_decision_log.md`, `reports/member2_presentation_script.md` |
 
 Every member commits their own work from their own GitHub account.
@@ -89,11 +94,13 @@ Every member commits their own work from their own GitHub account.
 | `matplotlib` | EDA histograms, ROC curves, threshold trade-offs, test confusion matrices | `notebooks/project.ipynb` (§4, §7), `images/*` |
 | Claude (Anthropic) | Helping write the external-validation notebook code and drafting the Member 2 report section and presentation script | `notebooks/06_external_validation.ipynb`, `reports/member2_*.md` |
 | AI coding assistant (Antigravity / Gemini) | Structuring Member 5 notebook cells, debugging pipelines, drafting Member 5 report/script text verified against real outputs | `notebooks/project.ipynb`, `README.md`, `reports/member5_*.md` |
+| `ChatGPT (OpenAI)` | Assisted with reviewing, improving and clarifying report explanations and documentation. | `reports/member3_final_section.md`, `reports/member3_final_section.pdf` |
 
 ## Reports and video
 
 - Member 1 core & longitudinal report: [`reports/member1_core_longitudinal.md`](reports/member1_core_longitudinal.md)
 - Member 2 external validation report: [`reports/member2_external_validation.md`](reports/member2_external_validation.md)
+- Member 3 model-reliance report section: [`reports/member3_final_section.md`](reports/member3_final_section.md)
 - Member 5 screening report section: [`reports/member5_final_section.md`](reports/member5_final_section.md)
 - Final integrated report: *to be added at final submission* (`reports/final_report.pdf`)
 - Presentation video: *to be added at final submission* (`video.md`)
