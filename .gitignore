@@ -4,3 +4,5 @@ __pycache__/
 .ipynb_checkpoints/
 data/*.xlsx
 data/*.csv
+# participant-level OASIS table (Data Use Agreement)
+outputs/oasis2_baseline_conversion.csv

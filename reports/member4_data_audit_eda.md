@@ -8,11 +8,11 @@
 
 ## 1. Dataset Overview & Problem Formulation
 
-This study utilizes the **OASIS-1 Cross-Sectional MRI dataset**, comprising **436 unique subject records** across **12 attributes** with **0 duplicate rows**. The dataset integrates demographic variables (`M/F`, `Hand`, `Age`, `Educ`, `SES`), clinical cognitive assessments (`MMSE`, `CDR`), and structural neuroimaging biomarkers derived from T1-weighted MRI scans (`eTIV`, `nWBV`, `ASF`), alongside a follow-up reliability scan indicator (`Delay`).
+This study utilizes the **OASIS-1 Cross-Sectional MRI dataset**, comprising **436 MRI sessions from 416 subjects** across **12 attributes** with **0 duplicate rows**. The dataset integrates demographic variables (`M/F`, `Hand`, `Age`, `Educ`, `SES`), clinical cognitive assessments (`MMSE`, `CDR`), and structural neuroimaging biomarkers derived from T1-weighted MRI scans (`eTIV`, `nWBV`, `ASF`), alongside a follow-up reliability scan indicator (`Delay`).
 
 * **Target & Problem Formulation:** The primary objective is to predict cognitive impairment status and dementia severity using the **Clinical Dementia Rating (`CDR`)** as the target variable (`0` = non-demented, `0.5` = very mild dementia, `1.0` = mild dementia, `2.0` = moderate dementia), formulated either as a binary classification task (`CDR = 0` vs. `CDR > 0`) or an ordinal/multi-class classification task, while evaluating the predictive contribution of volumetric brain biomarkers (`nWBV`, `eTIV`, `ASF`) alongside demographic covariates.
 * **Feature Composition:**
-  * **Identifiers & Demographics:** `ID` (436 unique subjects), `M/F` (binary sex), `Hand` (constant value across all 436 subjects; zero variance), `Age` (spanning ~18–96 years), `Educ` (education level, 1–5), and `SES` (socioeconomic status, 1–5).
+  * **Identifiers & Demographics:** `ID` (436 session IDs, 416 subjects), `M/F` (binary sex), `Hand` (constant value across all 436 subjects; zero variance), `Age` (spanning ~18–96 years), `Educ` (education level, 1–5), and `SES` (socioeconomic status, 1–5).
   * **Clinical Measures:** `MMSE` (Mini-Mental State Examination score, 14–30) and `CDR` (4 distinct severity levels: 0, 0.5, 1, 2).
   * **Neuroimaging Biomarkers:** `eTIV` (Estimated Total Intracranial Volume), `nWBV` (Normalized Whole-Brain Volume), and `ASF` (Atlas Scaling Factor), all 100% complete across all 436 records.
 
