@@ -1,4 +1,4 @@
-"""Üye 1 - ortak yardımcılar (OASIS-1 / OASIS-2)."""
+"""Shared helpers for OASIS-1 / OASIS-2: paths, loading, labels, preprocessing, models, metrics (Member 1)."""
 import glob, os
 import numpy as np, pandas as pd
 from sklearn.compose import ColumnTransformer
@@ -20,7 +20,7 @@ FEATS = CAT_FEATS + NUM_FEATS
 DROP_FROM_X = ["CDR", "dementia_label", "Subject_ID", "MRI_ID", "Group", "Visit", "MR Delay", "Delay", "Hand"]
 
 
-# Repo kökünü notebooks/ içinden ya da kökten çalıştırmaya göre bul (project.ipynb ile aynı mantık)
+# Find the repository root whether code runs from notebooks/ or from the root (same logic as project.ipynb)
 BASE_DIR = os.path.abspath("..") if os.path.basename(os.getcwd()) == "notebooks" else os.path.abspath(".")
 DATA_DIR = os.path.join(BASE_DIR, "data")
 OUT_DIR = os.path.join(BASE_DIR, "outputs")
@@ -28,7 +28,7 @@ os.makedirs(OUT_DIR, exist_ok=True)
 
 
 def find_oasis_files():
-    """data/ içinde hash'li adlı OASIS dosyalarını glob ile bulur (project.ipynb ile tutarlı)."""
+    """Find the two OASIS files in data/ by pattern, because the downloaded names contain a hash."""
     o1 = sorted(glob.glob(os.path.join(DATA_DIR, "oasis_cross-sectional*.xlsx")))
     o2 = sorted(glob.glob(os.path.join(DATA_DIR, "oasis_longitudinal*.xlsx")))
     assert len(o1) == 1 and len(o2) == 1, (
@@ -37,10 +37,12 @@ def find_oasis_files():
     return o1[0], o2[0]
 
 
+# Target: 1 = demented (CDR >= 0.5), 0 = not demented
 def make_label(cdr):
     return (cdr >= CDR_THRESHOLD).astype(int)
 
 
+# Rename columns so both cohorts share one naming; the subject ID is the session ID without "_MRn"
 def load_oasis1(path):
     df = pd.read_excel(path) if str(path).endswith("xlsx") else pd.read_csv(path)
     df = df.rename(columns={"ID": "MRI_ID", "M/F": "Sex", "Educ": "Education"})
@@ -48,18 +50,21 @@ def load_oasis1(path):
     return df
 
 
+# OASIS-2 already has a subject ID (several visits per subject); only rename columns
 def load_oasis2(path):
     df = pd.read_excel(path) if str(path).endswith("xlsx") else pd.read_csv(path)
     df = df.rename(columns={"Subject ID": "Subject_ID", "MRI ID": "MRI_ID", "M/F": "Sex", "EDUC": "Education"})
     return df
 
 
+# Rows without a CDR score stay unlabelled (NaN) instead of being counted as healthy
 def add_label(df):
     df = df.copy()
     df["dementia_label"] = np.where(df["CDR"].notna(), make_label(df["CDR"]), np.nan)
     return df
 
 
+# Imputation, scaling and encoding sit inside the pipeline, so they are fitted on training data only
 def make_pipeline(model):
     pre = ColumnTransformer([
         ("num", Pipeline([("imp", SimpleImputer(strategy="median")), ("sc", StandardScaler())]), NUM_FEATS),
@@ -69,6 +74,7 @@ def make_pipeline(model):
     return Pipeline([("pre", pre), ("clf", model)])
 
 
+# The two core models; balanced=True reweights classes for the small conversion task
 def get_models(balanced=False):
     cw = "balanced" if balanced else None
     return {
@@ -77,6 +83,7 @@ def get_models(balanced=False):
     }
 
 
+# All test metrics from one place; dementia is the positive class
 def metrics(y_true, y_pred, y_prob):
     tn, fp, fn, tp = confusion_matrix(y_true, y_pred, labels=[0, 1]).ravel()
     return {
@@ -90,6 +97,7 @@ def metrics(y_true, y_pred, y_prob):
     }
 
 
+# Fit each model on the training split and score it on the test split
 def evaluate(models, Xtr, ytr, Xte, yte, prefix=""):
     rows, fitted = [], {}
     for name, m in models.items():
@@ -99,6 +107,7 @@ def evaluate(models, Xtr, ytr, Xte, yte, prefix=""):
     return pd.DataFrame(rows).set_index("Model"), fitted
 
 
+# One confusion matrix per fitted model, optionally saved as a PNG
 def plot_cms(fitted, Xte, yte, title, fname=None):
     fig, axes = plt.subplots(1, len(fitted), figsize=(5 * len(fitted), 4))
     axes = np.atleast_1d(axes)

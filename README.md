@@ -4,6 +4,8 @@
 **Topic code:** SE309-50 · **Working as:** Group (5 members)  
 **Agreed extra feature(s):** Scope for a group of 5 — (1) Core + subject-wise split extension, (2) Longitudinal conversion prediction on OASIS-2, (3) External validation between OASIS-1 and OASIS-2, (4) Model reliance (MMSE ablation, sex/age subgroups, feature importance), (5) Screening model selection, ROC threshold tuning, and prevalence-adjusted precision analysis (Member 5).
 
+> **Presentation video (English, every member presents their own part):** `PASTE-GOOGLE-DRIVE-LINK-HERE`
+
 ## Members
 
 | Name | Student no. | GitHub username |
@@ -16,13 +18,87 @@
 
 ## What the project does
 
-This project investigates dementia screening from tabular clinical, demographic, and structural MRI brain-volume features (`Age`, `M/F`, `EDUC`, `SES`, `MMSE`, `eTIV`, `nWBV`, `ASF`) using the public OASIS-1 and OASIS-2 cohorts without leaking the diagnostic `CDR` score. The intended users are clinicians or screening coordinators deciding which older adults should be referred for a specialist dementia evaluation, not as a standalone diagnostic tool. **Member 1** delivers the data audit, preprocessing, core-model comparison (Logistic Regression and Decision Tree), and OASIS-2 longitudinal conversion extension (`CDR >= 0.5`, equivalent to `CDR > 0` for observed OASIS values `0`, `0.5`, `1`, `2`; see [Member 1 report](reports/member1_core_longitudinal.md)). **Member 2** delivers bidirectional OASIS-1 ↔ OASIS-2 external validation and dataset-shift analysis (see [Member 2 report](reports/member2_external_validation.md)). **Member 5** delivers the screening model & threshold analysis: comparing classifiers via 10-fold subject-wise cross-validation against the ZeroR baseline, choosing a high-sensitivity screening threshold (`t = 0.25`) on training data only, computing precision at dataset (`44.8%`) vs general older population (`10%`) prevalence, and evaluating once on the held-out test set (see [Member 5 report section](reports/member5_final_section.md)). **Members 3 and 4** are completing interpretability/subgroup analysis and EDA/final report integration.
+We study **dementia screening** from tabular clinical, demographic and MRI brain-volume features (age, sex, education, socioeconomic status, MMSE score, eTIV, nWBV, ASF) in the public OASIS-1 and OASIS-2 cohorts. The diagnostic `CDR` score is used only to build the label (dementia = `CDR >= 0.5`, the same as `CDR > 0` for the values in these files) and is never a model input.
+
+The intended users are clinicians or screening coordinators deciding which older adults to refer for a specialist evaluation. **It is not a diagnostic tool.**
+
+The project has five parts:
+
+1. **Core models:** Logistic Regression and Decision Tree with subject-wise splits.
+2. **Longitudinal conversion (OASIS-2):** can the first visit predict who develops dementia later?
+3. **External validation:** train on one cohort, test on the other without refitting.
+4. **Model reliance:** MMSE ablation, sex/age subgroups, feature importance.
+5. **Screening threshold:** model selection, threshold tuning and precision at two prevalence levels.
+
+## Main results
+
+All numbers come from the saved notebook outputs.
+
+**Hold-out test sets, threshold 0.50** (`04_core_models`, `05_longitudinal`)
+
+| Task | Model | Accuracy | Sensitivity | Specificity | ROC AUC |
+|---|---|---|---|---|---|
+| OASIS-1 (47 subjects) | Logistic Regression | 0.787 | 0.700 | 0.852 | 0.906 |
+| OASIS-1 (47 subjects) | Decision Tree | 0.809 | 0.700 | 0.889 | 0.875 |
+| OASIS-2 (76 visits) | Logistic Regression | 0.737 | 0.760 | 0.725 | 0.830 |
+| OASIS-2 (76 visits) | Decision Tree | 0.645 | 0.720 | 0.608 | 0.753 |
+| Conversion (22 subjects) | Logistic Regression | 0.636 | 0.500 | 0.667 | 0.708 |
+| Conversion (22 subjects) | Decision Tree | 0.455 | 0.250 | 0.500 | 0.354 |
+
+Conversion prediction is **near chance** under repeated 5x10 cross-validation (AUC 0.489 ± 0.180 for Logistic Regression, 85 subjects, 15 converters).
+
+**Screening model** (`project.ipynb`, Logistic Regression, 94 test visits from 38 unseen subjects)
+
+| Threshold | Sensitivity | Specificity | Accuracy | ROC AUC |
+|---|---|---|---|---|
+| 0.50 | 0.725 | 0.778 | 0.755 | 0.873 |
+| 0.25 (chosen on training data) | 0.900 | 0.593 | 0.723 | 0.873 |
+
+At `t = 0.25`, precision estimated from training cross-validation is 68.4% at the dataset prevalence (44.8%) but only 22.9% at a 10% population prevalence.
+
+**External validation** (`06_external_validation`, Logistic Regression)
+
+| Direction | Accuracy | Sensitivity | Specificity | ROC AUC |
+|---|---|---|---|---|
+| OASIS-1 → OASIS-2 (150 subjects) | 0.827 | 0.692 | 0.929 | 0.877 |
+| OASIS-2 → OASIS-1 (235 subjects) | 0.809 | 0.770 | 0.837 | 0.881 |
+
+**Model reliance** (`m3_analysis`): removing MMSE lowers Logistic Regression cross-validation AUC from 0.906 to 0.767 (OASIS-1) and from 0.908 to 0.781 (OASIS-2).
+
+**Limitations:** the models depend heavily on MMSE, which is clinically close to CDR; the samples are small; results should not be used for diagnosis.
+
+> **Note on the two OASIS-2 splits:** `04_core_models` uses a subject-wise 80/20 split (120 / 30 subjects, 297 / 76 visits). The screening analysis in `project.ipynb` and `m3_analysis` uses a stratified subject-wise 75/25 split (112 / 38 subjects, 279 / 94 visits). Their test numbers are therefore not directly comparable.
+
 ## How to install and run
 
-### Python / Colab
-1. Accept the OASIS Data Use Agreement at https://sites.wustl.edu/oasisbrains/ and download the tabular demographic/clinical `.xlsx` files for OASIS-1 and OASIS-2 into `data/`.
-2. Open `notebooks/project.ipynb` in Google Colab (**File → Open notebook → GitHub**, paste `https://github.com/furkanduzgun52/SE309-Brain-Imaging`) or run locally with Python 3 (`pandas`, `scikit-learn`, `matplotlib`, `openpyxl`).
-3. Run **Runtime → Restart and run all**.
+### 1. Get the data
+
+Accept the OASIS Data Use Agreement at https://sites.wustl.edu/oasisbrains/, download the two tabular `.xlsx` files and put them in `data/`. Keep the original names, which start with `oasis_cross-sectional` and `oasis_longitudinal`.
+
+### 2. Run locally (VS Code or Jupyter)
+
+```bash
+git clone https://github.com/furkanduzgun52/SE309-Brain-Imaging
+cd SE309-Brain-Imaging
+pip install -r requirements.txt
+```
+
+Open the notebooks in `notebooks/` and choose **Run All**, in this order:
+
+| Order | Notebook | What it does |
+|---|---|---|
+| 1 | `01_data_audit.ipynb` | Columns, missing values, label counts |
+| 2 | `02_eda_visualizations.ipynb` | OASIS-1 histograms and correlation heatmap |
+| 3 | `03_preprocessing.ipynb` | Leak-free preprocessing pipeline |
+| 4 | `04_core_models.ipynb` | Core models on both cohorts |
+| 5 | `05_longitudinal.ipynb` | Conversion prediction |
+| 6 | `m3_analysis.ipynb` | Ablation, subgroups, feature importance |
+| 7 | `06_external_validation.ipynb` | Cross-cohort testing |
+| 8 | `project.ipynb` | Screening model and threshold |
+
+### 3. Or run in Google Colab
+
+`project.ipynb` and `06_external_validation.ipynb` run directly in Colab (**File → Open notebook → GitHub**, paste the repository URL, then **Runtime → Run all**) and ask you to upload the two data files. The other notebooks are easiest to run locally.
 
 ## Example output
 
@@ -45,43 +121,24 @@ A short **data note** (who, why, when/where, label, missingness, impossible valu
 
 ```
 ├── README.md
-├── .gitignore
 ├── requirements.txt
-├── data/                 # local OASIS-1 & OASIS-2 tabular .xlsx files (gitignored per OASIS DUA)
-├── images/               # generated Member 5 EDA, ROC, and confusion-matrix figures
-├── outputs/              # saved Member 1, 2 & 3 result tables and figures
-    └── m3/
-├── notebooks/
-│   ├── project.ipynb     # Member 5 screening notebook (SE309 template)
-│   ├── 01_data_audit.ipynb
-│   ├── m3_analysis.ipynb
-│   ├── 03_preprocessing.ipynb
-│   ├── 04_core_models.ipynb
-│   ├── 05_longitudinal.ipynb
-│   └── 06_external_validation.ipynb
-├── src/
-│   └── common.py         # shared Member 1 preprocessing and modeling helpers
-├── reports/
-│   ├── member1_core_longitudinal.md
-│   ├── member2_external_validation.md
-│   ├── member2_decision_log.md
-│   ├── member2_presentation_script.md
-│   ├── member3_final_section.md
-│   ├── member3_final_section.pdf
-│   ├── member5_final_section.md
-│   └── member5_presentation_script.md
-└── video.md              # link to the presentation video (added at final)
+├── data/          # OASIS .xlsx files, local only (gitignored, Data Use Agreement)
+├── images/        # EDA, ROC and confusion-matrix figures
+├── notebooks/     # 01-06, m3_analysis, project.ipynb
+├── outputs/       # result tables and figures (core, external_validation/, m3/)
+├── reports/       # each member's report section and notes
+└── src/common.py  # shared loading, preprocessing and modelling helpers
 ```
 
 ## Who did what
 
-| Member | Main responsibilities | Main files / parts |
+| Member | Contribution | Main files |
 |---|---|---|
-| Fatih Osman Darılmaz (`@darilmaz-cmd`) | **Member 5 (Screening & Threshold):** 10-fold subject-wise CV comparison vs ZeroR, ROC & screening threshold tuning (`t = 0.25`), two-prevalence precision analysis (`44.8%` vs `10%`), held-out test evaluation, initial README | `notebooks/project.ipynb`, `images/*`, `reports/member5_final_section.md`, `reports/member5_presentation_script.md`, `README.md` |
-| Yaman Balcı (`@yamanbalci`) | **Member 4:** Data Audit + EDA + Report Integration | *(to be updated as completed)* |
-| Furkan Selami Düzgün (`@furkanduzgun52`) | **Member 1:** Repository creation; **core-model comparison and OASIS-2 longitudinal conversion extension** | `notebooks/01_data_audit.ipynb`, `notebooks/03_preprocessing.ipynb`, `notebooks/04_core_models.ipynb`, `notebooks/05_longitudinal.ipynb`, `src/common.py`, `outputs/*`, `reports/member1_core_longitudinal.md` |
+| Furkan Selami Düzgün (`@furkanduzgun52`) | **Member 1:** repository setup, data loading and preprocessing, core-model comparison, OASIS-2 longitudinal conversion | `notebooks/01`, `03`, `04`, `05`, `src/common.py`, `outputs/core_results.csv`, `outputs/longitudinal_results.csv`, `reports/member1_core_longitudinal.md` |
+| Alperen Keskin (`@aLpwren`) | **Member 2:** external validation in both directions, education harmonisation, ZeroR baseline, bootstrap 95% CIs, dataset-shift analysis | `notebooks/06_external_validation.ipynb`, `outputs/external_validation/`, `reports/member2_*.md` |
 | Burak Emre Başar (`@BEBasar`) | **Member 3:** MMSE ablation, subgroup performance, permutation feature importance, small decision tree | `notebooks/m3_analysis.ipynb`, `outputs/m3/`, `reports/member3_final_section.md` (and `.pdf`) |
-| Alperen Keskin (`@aLpwren`) | **Member 2:** External Validation: OASIS-1 → OASIS-2 baseline test (required) and OASIS-2 → OASIS-1, no refit on the test cohort, education harmonisation, ZeroR baseline, performance-difference table in percentage points with bootstrap 95% CIs, dataset-shift analysis, comparison figures, report section | `notebooks/06_external_validation.ipynb`, `outputs/external_validation/*`, `reports/member2_external_validation.md`, `reports/member2_decision_log.md`, `reports/member2_presentation_script.md` |
+| Yaman Balcı (`@yamanbalci`) | **Member 4:** data audit, exploratory data analysis and visualisations | `notebooks/02_eda_visualizations.ipynb`, `images/eda_histograms.png`, `images/eda_correlation.png`, `reports/member4_data_audit_eda.md` |
+| Fatih Osman Darılmaz (`@darilmaz-cmd`) | **Member 5:** screening model selection (10-fold subject-wise CV vs ZeroR), threshold tuning, prevalence-adjusted precision, held-out test, initial README | `notebooks/project.ipynb`, `images/roc_threshold_cv.png`, `images/test_confusion_matrix.png`, `images/eda_distributions.png`, `reports/member5_*.md` |
 
 Every member commits their own work from their own GitHub account.
 
@@ -95,12 +152,12 @@ Every member commits their own work from their own GitHub account.
 | Claude (Anthropic) | Helping write the external-validation notebook code and drafting the Member 2 report section and presentation script | `notebooks/06_external_validation.ipynb`, `reports/member2_*.md` |
 | AI coding assistant (Antigravity / Gemini) | Structuring Member 5 notebook cells, debugging pipelines, drafting Member 5 report/script text verified against real outputs | `notebooks/project.ipynb`, `README.md`, `reports/member5_*.md` |
 | `ChatGPT (OpenAI)` | Assisted with reviewing, improving and clarifying report explanations and documentation. | `reports/member3_final_section.md`, `reports/member3_final_section.pdf` |
+| Claude (Anthropic) | README rewrite, English code comments, small reproducibility and data-privacy fixes | `README.md`, `notebooks/*`, `src/common.py` |
 
-## Reports and video
+## Reports
 
-- Member 1 core & longitudinal report: [`reports/member1_core_longitudinal.md`](reports/member1_core_longitudinal.md)
-- Member 2 external validation report: [`reports/member2_external_validation.md`](reports/member2_external_validation.md)
-- Member 3 model-reliance report section: [`reports/member3_final_section.md`](reports/member3_final_section.md)
-- Member 5 screening report section: [`reports/member5_final_section.md`](reports/member5_final_section.md)
-- Final integrated report: *to be added at final submission* (`reports/final_report.pdf`)
-- Presentation video: *to be added at final submission* (`video.md`)
+- [Member 1: core models and longitudinal conversion](reports/member1_core_longitudinal.md)
+- [Member 2: external validation](reports/member2_external_validation.md)
+- [Member 3: model reliance](reports/member3_final_section.md)
+- [Member 4: data audit and EDA](reports/member4_data_audit_eda.md)
+- [Member 5: screening model and threshold](reports/member5_final_section.md)
